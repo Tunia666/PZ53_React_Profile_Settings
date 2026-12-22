@@ -26,12 +26,13 @@ export default function App() {
           {/* TODO 4: реализуйте переключение темы */}
           <button onClick={() => setDarkMode((previous) => !previous)}>Сменить тему</button>
           {/* TODO 5: реализуйте переключение подробностей и подписи кнопки */}
-          <button className="secondary" onClick={() => {}}>
-            Подробнее
+          <button className="secondary" onClick={() => setShowDetails((previous) => !previous)}>
+            {showDetails ? "Скрыть" : "Подробнее"}
           </button>
         </div>
         {/* TODO 6: условно покажите блок с информацией */}
-        <p className="muted">Тема: светлая</p>
+        {showDetails && <div className="details">Имя профиля: {displayName}</div>}
+        <p className="muted">Тема: {darkMode ? "тёмная" : "светлая"}</p>
       </section>
     </main>
   );
