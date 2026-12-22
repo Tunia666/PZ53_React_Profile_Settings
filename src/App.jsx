@@ -3,6 +3,7 @@ export default function App() {
   const [name, setName] = useState("");
   const [darkMode, setDarkMode] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
+  const [notifications, setNotifications] = useState(false);
   // TODO 1: вычислите displayName, если строка пустая — Гость
   const displayName = name.trim() || "Гость";
   return (
@@ -22,6 +23,8 @@ export default function App() {
             placeholder="Например, Татьяна"
           />
         </div>
+        <label><input type="checkbox" checked={notifications} onChange={(event) => setNotifications(event.target.checked)} /> Получать уведомления</label>
+        <p className="muted">Уведомления: {notifications ? "Включены" : "Выключены"}</p>
         <div className="toolbar">
           {/* TODO 4: реализуйте переключение темы */}
           <button onClick={() => setDarkMode((previous) => !previous)}>Сменить тему</button>
