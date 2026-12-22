@@ -4,7 +4,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   // TODO 1: вычислите displayName, если строка пустая — Гость
-  const displayName = "Гость";
+  const displayName = name.trim() || "Гость";
   return (
     <main className="shell">
       <p className="eyebrow"></p>
@@ -18,7 +18,7 @@ export default function App() {
           <input
             id="name"
             value={name}
-            onChange={() => {}}
+            onChange={(event) => setName(event.target.value)}
             placeholder="Например, Татьяна"
           />
         </div>
