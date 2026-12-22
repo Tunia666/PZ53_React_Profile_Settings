@@ -10,7 +10,7 @@ export default function App() {
       <p className="eyebrow"></p>
       <h1>Настройки профиля</h1>
       {/* TODO 2: меняйте класс dark по darkMode */}
-      <section className="panel profile">
+      <section className={darkMode ? "panel profile dark" : "panel profile"}>
         <h2>Здравствуйте, {displayName}!</h2>
         <div className="field">
           <label htmlFor="name">Ваше имя</label>
@@ -24,7 +24,7 @@ export default function App() {
         </div>
         <div className="toolbar">
           {/* TODO 4: реализуйте переключение темы */}
-          <button onClick={() => {}}>Сменить тему</button>
+          <button onClick={() => setDarkMode((previous) => !previous)}>Сменить тему</button>
           {/* TODO 5: реализуйте переключение подробностей и подписи кнопки */}
           <button className="secondary" onClick={() => {}}>
             Подробнее
