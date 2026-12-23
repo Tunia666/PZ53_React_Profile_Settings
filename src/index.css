@@ -46,6 +46,7 @@ input {
   background: #f9faff;
   outline: 0;
 }
+input[type="checkbox"] { width: auto; padding: 0; margin-right: 8px; }
 input:focus {
   border-color: #6555e8;
   box-shadow: 0 0 0 3px #6555e826;
